@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>둘이 무인도에 떨어진다면</title>
+
+<style>
+
+@font-face {
+    font-family: "A2Z";
+    src: url("./fonts/에이투지체-6SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #f3f1ec;
+}
+
+body {
+    margin: 0;
+    color: #171717;
+    background: #f3f1ec;
+    font-family: "A2Z", sans-serif;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.container {
+    width: min(900px, calc(100% - 30px));
+    margin: 0 auto;
+    padding: 45px 0 80px;
+}
+
+
+/* ================================
+   공통
+================================ */
+
+.card {
+    background: #fff;
+    border: 1px solid #dedbd4;
+    padding: 25px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+
+/* ================================
+   시작 화면
+================================ */
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro-line {
+    width: 35px;
+    height: 3px;
+    background: #171717;
+    margin: 0 auto 22px;
+}
+
+.intro h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.35;
+    letter-spacing: -1px;
+}
+
+.intro p {
+    margin: 17px 0 0;
+    color: #77736d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ================================
+   사람
+================================ */
+
+.people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.person {
+    border: 1px solid #dedbd4;
+    padding: 15px;
+}
+
+.person-label {
+    font-size: 10px;
+    color: #77736d;
+    margin-bottom: 12px;
+}
+
+.photo-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #efede8;
+    border: 1px solid #dedbd4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-placeholder {
+    color: #99958e;
+    font-size: 11px;
+}
+
+.file-input {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+.name-input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+
+    border: 1px solid #dedbd4;
+    background: #fff;
+
+    outline: none;
+    font-size: 11px;
+}
+
+.name-input:focus {
+    border-color: #171717;
+}
+
+
+/* ================================
+   준비물
+================================ */
+
+.items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.item-person {
+    border: 1px solid #dedbd4;
+    padding: 15px;
+}
+
+.item-person-title {
+    font-size: 11px;
+    color: #77736d;
+    margin-bottom: 12px;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.item-radio {
+    display: none;
+}
+
+.item-label {
+    display: block;
+    border: 1px solid #dedbd4;
+    padding: 12px 5px;
+    text-align: center;
+    font-size: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.item-label:hover {
+    border-color: #171717;
+}
+
+.item-radio:checked + .item-label {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+}
+
+
+/* ================================
+   버튼
+================================ */
+
+.primary-button {
+    width: 100%;
+    padding: 16px;
+
+    background: #171717;
+    color: #fff;
+
+    border: 1px solid #171717;
+
+    font-size: 12px;
+}
+
+.primary-button:hover {
+    background: #3d3d3d;
+}
+
+.primary-button:disabled {
+    background: #aaa;
+    border-color: #aaa;
+    cursor: default;
+}
+
+.secondary-button {
+    width: 100%;
+    padding: 15px;
+
+    background: #fff;
+    color: #171717;
+
+    border: 1px solid #171717;
+
+    font-size: 11px;
+}
+
+
+/* ================================
+   게임 헤더
+================================ */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    border-bottom: 2px solid #171717;
+
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+}
+
+.game-name {
+    font-size: 16px;
+}
+
+.game-day {
+    color: #77736d;
+    font-size: 10px;
+}
+
+.progress {
+    height: 3px;
+    background: #dedbd4;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 10%;
+    background: #171717;
+    transition: width .25s;
+}
+
+
+/* ================================
+   점수
+================================ */
+
+.scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.score-box {
+    border: 1px solid #dedbd4;
+    background: #fff;
+    padding: 12px;
+}
+
+.score-label {
+    color: #77736d;
+    font-size: 8px;
+    margin-bottom: 6px;
+}
+
+.score-number {
+    font-size: 15px;
+}
+
+
+/* ================================
+   사건
+================================ */
+
+.event-card {
+    background: #fff;
+    border: 1px solid #dedbd4;
+    padding: 28px;
+}
+
+.event-number {
+    color: #77736d;
+    font-size: 9px;
+    margin-bottom: 10px;
+}
+
+.event-title {
+    font-size: clamp(22px, 5vw, 34px);
+    line-height: 1.45;
+    margin: 0;
+}
+
+.event-description {
+    color: #68645e;
+    font-size: 11px;
+    line-height: 2;
+    margin: 13px 0 25px;
+}
+
+
+/* ================================
+   선택
+================================ */
+
+.choice-people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.choice-person {
+    border: 1px solid #dedbd4;
+    padding: 14px;
+}
+
+.choice-person-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-bottom: 1px solid #dedbd4;
+    padding-bottom: 11px;
+    margin-bottom: 11px;
+}
+
+.small-photo {
+    width: 45px;
+    height: 45px;
+
+    object-fit: cover;
+
+    background: #efede8;
+    border: 1px solid #dedbd4;
+}
+
+.choice-person-name {
+    font-size: 11px;
+}
+
+.choice-person-label {
+    margin-top: 4px;
+    color: #77736d;
+    font-size: 8px;
+}
+
+.choice {
+    display: block;
+
+    width: 100%;
+
+    margin-bottom: 7px;
+    padding: 12px;
+
+    text-align: left;
+
+    background: #fff;
+    color: #171717;
+
+    border: 1px solid #dedbd4;
+
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.choice:hover {
+    border-color: #77736d;
+}
+
+.choice.selected {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+}
+
+
+/* ================================
+   결과
+================================ */
+
+.result-card {
+    background: #fff;
+    border: 1px solid #dedbd4;
+}
+
+.result-heading {
+    text-align: center;
+    padding: 40px 20px 30px;
+    border-bottom: 1px solid #dedbd4;
+}
+
+.result-small {
+    color: #77736d;
+    font-size: 9px;
+}
+
+.result-heading h2 {
+    margin: 12px 0;
+    font-size: clamp(25px, 6vw, 40px);
+}
+
+.result-people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+
+    padding: 20px;
+}
+
+.result-person {
+    border: 1px solid #dedbd4;
+    padding: 13px;
+    text-align: center;
+}
+
+.result-person img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #efede8;
+}
+
+.result-name {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.result-status {
+    margin-top: 7px;
+    font-size: 10px;
+}
+
+.success {
+    color: #176534;
+}
+
+.fail {
+    color: #9f1239;
+}
+
+.result-section {
+    border-top: 1px solid #dedbd4;
+    padding: 20px;
+}
+
+.history-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #dedbd4;
+}
+
+.history-day {
+    color: #77736d;
+    font-size: 8px;
+    margin-bottom: 6px;
+}
+
+.history-title {
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.history-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.history-choice {
+    background: #f5f3ef;
+    padding: 10px;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.history-choice strong {
+    display: block;
+    color: #77736d;
+    font-size: 8px;
+    margin-bottom: 3px;
+}
+
+.final-box {
+    background: #f5f3ef;
+    border: 1px solid #dedbd4;
+    padding: 22px;
+    text-align: center;
+}
+
+.final-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.final-description {
+    color: #68645e;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.result-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+
+/* ================================
+   모바일
+================================ */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: calc(100% - 16px);
+        padding-top: 25px;
+    }
+
+    .card,
+    .event-card {
+        padding: 17px;
+    }
+
+    .people,
+    .items,
+    .choice-people,
+    .result-people {
+        grid-template-columns: 1fr;
+    }
+
+    .history-choices,
+    .result-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<style>
+button, label, .choice { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { cursor: pointer; }
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- =========================================
+     시작
+========================================= -->
+
+<section id="setup">
+
+    <div class="intro">
+
+        <div class="intro-line"></div>
+
+        <h1>
+            둘이 무인도에<br>
+            떨어진다면
+        </h1>
+
+        <p>
+            두 사람의 선택으로 만들어지는<br>
+            10개의 생존 이야기
+        </p>
+
+    </div>
+
+
+    <!-- 사람 등록 -->
+
+    <div class="card">
+
+        <div class="section-title">
+            생존자 등록
+        </div>
+
+
+        <div class="people">
+
+
+            <!-- A -->
+
+            <div class="person">
+
+                <div class="person-label">
+                    SURVIVOR A
+                </div>
+
+                <div class="photo-box">
+
+                    <img id="photoA">
+
+                    <span
+                        id="placeholderA"
+                        class="photo-placeholder"
+                    >
+                        사진 없음
+                    </span>
+
+                </div>
+
+
+                <input
+                    id="fileA"
+                    class="file-input"
+                    type="file"
+                    accept="image/*"
+                >
+
+
+                <input
+                    id="nameA"
+                    class="name-input"
+                    type="text"
+                    maxlength="15"
+                    placeholder="이름"
+                >
+
+            </div>
+
+
+            <!-- B -->
+
+            <div class="person">
+
+                <div class="person-label">
+                    SURVIVOR B
+                </div>
+
+                <div class="photo-box">
+
+                    <img id="photoB">
+
+                    <span
+                        id="placeholderB"
+                        class="photo-placeholder"
+                    >
+                        사진 없음
+                    </span>
+
+                </div>
+
+
+                <input
+                    id="fileB"
+                    class="file-input"
+                    type="file"
+                    accept="image/*"
+                >
+
+
+                <input
+                    id="nameB"
+                    class="name-input"
+                    type="text"
+                    maxlength="15"
+                    placeholder="이름"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 준비물 -->
+
+    <div class="card">
+
+        <div class="section-title">
+            각자 가져갈 물건
+        </div>
+
+
+        <div class="items">
+
+
+            <!-- A -->
+
+            <div class="item-person">
+
+                <div
+                    id="itemPersonA"
+                    class="item-person-title"
+                >
+                    생존자 A
+                </div>
+
+
+                <div class="item-grid">
+
+                    <input
+                        id="aKnife"
+                        class="item-radio"
+                        type="radio"
+                        name="itemA"
+                        value="칼"
+                        checked
+                    >
+
+                    <label
+                        class="item-label"
+                        for="aKnife"
+                    >
+                        칼
+                    </label>
+
+
+                    <input
+                        id="aLighter"
+                        class="item-radio"
+                        type="radio"
+                        name="itemA"
+                        value="라이터"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="aLighter"
+                    >
+                        라이터
+                    </label>
+
+
+                    <input
+                        id="aRope"
+                        class="item-radio"
+                        type="radio"
+                        name="itemA"
+                        value="밧줄"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="aRope"
+                    >
+                        밧줄
+                    </label>
+
+
+                    <input
+                        id="aBottle"
+                        class="item-radio"
+                        type="radio"
+                        name="itemA"
+                        value="물통"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="aBottle"
+                    >
+                        물통
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- B -->
+
+            <div class="item-person">
+
+                <div
+                    id="itemPersonB"
+                    class="item-person-title"
+                >
+                    생존자 B
+                </div>
+
+
+                <div class="item-grid">
+
+                    <input
+                        id="bKnife"
+                        class="item-radio"
+                        type="radio"
+                        name="itemB"
+                        value="칼"
+                        checked
+                    >
+
+                    <label
+                        class="item-label"
+                        for="bKnife"
+                    >
+                        칼
+                    </label>
+
+
+                    <input
+                        id="bLighter"
+                        class="item-radio"
+                        type="radio"
+                        name="itemB"
+                        value="라이터"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="bLighter"
+                    >
+                        라이터
+                    </label>
+
+
+                    <input
+                        id="bRope"
+                        class="item-radio"
+                        type="radio"
+                        name="itemB"
+                        value="밧줄"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="bRope"
+                    >
+                        밧줄
+                    </label>
+
+
+                    <input
+                        id="bBottle"
+                        class="item-radio"
+                        type="radio"
+                        name="itemB"
+                        value="물통"
+                    >
+
+                    <label
+                        class="item-label"
+                        for="bBottle"
+                    >
+                        물통
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button type="button"
+        id="startButton"
+        class="primary-button"
+    >
+        무인도에서 살아남기 시작
+    </button>
+
+</section>
+
+
+
+<!-- =========================================
+     게임
+========================================= -->
+
+<section id="game" class="hidden">
+
+
+    <div class="game-header">
+
+        <div class="game-name">
+            둘이 무인도에 떨어진다면
+        </div>
+
+        <div
+            id="gameDay"
+            class="game-day"
+        >
+            01 / 10
+        </div>
+
+    </div>
+
+
+    <div class="progress">
+
+        <div
+            id="progressBar"
+            class="progress-bar"
+        ></div>
+
+    </div>
+
+
+    <div class="scores">
+
+        <div class="score-box">
+
+            <div class="score-label">
+                A 생존 점수
+            </div>
+
+            <div
+                id="scoreA"
+                class="score-number"
+            >
+                50
+            </div>
+
+        </div>
+
+
+        <div class="score-box">
+
+            <div class="score-label">
+                B 생존 점수
+            </div>
+
+            <div
+                id="scoreB"
+                class="score-number"
+            >
+                50
+            </div>
+
+        </div>
+
+
+        <div class="score-box">
+
+            <div class="score-label">
+                공동 생존 점수
+            </div>
+
+            <div
+                id="teamScore"
+                class="score-number"
+            >
+                50
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="event-card">
+
+        <div
+            id="eventNumber"
+            class="event-number"
+        >
+            EVENT 01
+        </div>
+
+
+        <h2
+            id="eventTitle"
+            class="event-title"
+        ></h2>
+
+
+        <div
+            id="eventDescription"
+            class="event-description"
+        ></div>
+
+
+        <div class="choice-people">
+
+
+            <!-- A -->
+
+            <div class="choice-person">
+
+                <div class="choice-person-header">
+
+                    <img
+                        id="smallPhotoA"
+                        class="small-photo"
+                        alt=""
+                    >
+
+                    <div>
+
+                        <div
+                            id="choiceNameA"
+                            class="choice-person-name"
+                        >
+                            생존자 A
+                        </div>
+
+                        <div class="choice-person-label">
+                            SURVIVOR A
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div id="choicesA"></div>
+
+            </div>
+
+
+            <!-- B -->
+
+            <div class="choice-person">
+
+                <div class="choice-person-header">
+
+                    <img
+                        id="smallPhotoB"
+                        class="small-photo"
+                        alt=""
+                    >
+
+                    <div>
+
+                        <div
+                            id="choiceNameB"
+                            class="choice-person-name"
+                        >
+                            생존자 B
+                        </div>
+
+                        <div class="choice-person-label">
+                            SURVIVOR B
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div id="choicesB"></div>
+
+            </div>
+
+        </div>
+
+
+        <button type="button"
+            id="nextButton"
+            class="primary-button"
+            disabled
+        >
+            두 사람의 선택 확인
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     결과
+========================================= -->
+
+<section
+    id="resultSection"
+    class="hidden"
+>
+
+
+    <div
+        id="resultCard"
+        class="result-card"
+    >
+
+        <div class="result-heading">
+
+            <div class="result-small">
+                SURVIVAL RESULT
+            </div>
+
+            <h2>
+                최종 결과
+            </h2>
+
+            <div>
+                10개의 사건이 모두 끝났습니다.
+            </div>
+
+        </div>
+
+
+        <div class="result-people">
+
+
+            <div class="result-person">
+
+                <img
+                    id="resultPhotoA"
+                    alt=""
+                >
+
+                <div
+                    id="resultNameA"
+                    class="result-name"
+                ></div>
+
+                <div
+                    id="resultStatusA"
+                    class="result-status"
+                ></div>
+
+            </div>
+
+
+            <div class="result-person">
+
+                <img
+                    id="resultPhotoB"
+                    alt=""
+                >
+
+                <div
+                    id="resultNameB"
+                    class="result-name"
+                ></div>
+
+                <div
+                    id="resultStatusB"
+                    class="result-status"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-section">
+
+            <div class="section-title">
+                10개의 선택 기록
+            </div>
+
+            <div id="history"></div>
+
+        </div>
+
+
+        <div class="result-section">
+
+            <div class="final-box">
+
+                <div
+                    id="finalTitle"
+                    class="final-title"
+                ></div>
+
+                <div
+                    id="finalDescription"
+                    class="final-description"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="result-buttons">
+
+        <button type="button"
+            id="saveButton"
+            class="primary-button"
+        >
+            결과 이미지 저장
+        </button>
+
+
+        <button type="button"
+            id="restartButton"
+            class="secondary-button"
+        >
+            다시 시작
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================================
+   사건 10개
+========================================= */
+
+const EVENTS = [
+    {
+        title: "첫 번째 밤이 찾아왔다",
+        description: "해가 빠르게 지고 있다. 첫날 밤을 안전하게 보내려면 무엇을 해야 할까?",
+        choices: [
+            ["나뭇가지를 모아 피난처를 만든다", 8, 8, 9],
+            ["불을 피워 주변을 밝힌다", 5, 5, 5],
+            ["밤이 되기 전에 주변을 탐색한다", -8, -8, -7]
+        ]
+    },
+    {
+        title: "식량을 발견했다",
+        description: "해변 근처에서 먹을 수 있을 것 같은 열매와 작은 물고기를 발견했다.",
+        choices: [
+            ["절반은 먹고 절반은 저장한다", 7, 7, 9],
+            ["지금 바로 먹는다", 3, 3, -2],
+            ["더 많은 식량을 찾아 나선다", -6, -5, -3]
+        ]
+    },
+    {
+        title: "갑자기 폭풍이 시작됐다",
+        description: "강한 바람과 비가 몰아치기 시작했다. 지금 있는 곳에 계속 있어도 될까?",
+        choices: [
+            ["안전한 동굴로 이동한다", 9, 8, 10],
+            ["높은 곳으로 이동한다", 6, 7, 6],
+            ["현재 야영지를 지킨다", -9, -9, -8]
+        ]
+    },
+    {
+        title: "위험한 동물이 나타났다",
+        description: "숲에서 커다란 야생동물이 나타났다. 두 사람은 어떻게 행동할 것인가?",
+        choices: [
+            ["조용히 몸을 숨긴다", 8, 8, 9],
+            ["반대 방향으로 함께 물러난다", 5, 6, 5],
+            ["소리를 내서 쫓아낸다", -7, -8, -6]
+        ]
+    },
+    {
+        title: "수상한 동굴을 발견했다",
+        description: "절벽 아래에서 사람이 들어갈 수 있는 동굴을 발견했다.",
+        choices: [
+            ["입구 주변만 조사한다", 7, 7, 8],
+            ["위험할 수 있으니 지나간다", 2, 3, 4],
+            ["동굴 안쪽까지 무리해서 들어간다", -9, -7, -8]
+        ]
+    },
+    {
+        title: "식수가 부족해졌다",
+        description: "가지고 있던 물이 거의 떨어졌다. 물을 확보해야 한다.",
+        choices: [
+            ["빗물을 받을 준비를 한다", 8, 8, 10],
+            ["코코넛을 찾아본다", 5, 6, 5],
+            ["물 없이 버텨본다", -10, -10, -9]
+        ]
+    },
+    {
+        title: "멀리서 구조선이 보였다",
+        description: "수평선 너머로 배 한 척이 지나가고 있다. 지금 신호를 보내야 한다.",
+        choices: [
+            ["불을 피워 신호를 보낸다", 9, 8, 10],
+            ["해변에서 크게 손을 흔든다", 4, 4, 4],
+            ["배가 다시 오기를 기다린다", -8, -8, -9]
+        ]
+    },
+    {
+        title: "거대한 파도가 밀려온다",
+        description: "파도가 야영지 쪽으로 점점 가까워지고 있다.",
+        choices: [
+            ["물건을 높은 곳으로 옮긴다", 8, 8, 10],
+            ["야영지를 버리고 함께 이동한다", 5, 6, 6],
+            ["그냥 버틴다", -11, -11, -10]
+        ]
+    },
+    {
+        title: "구조 헬리콥터 소리가 들린다",
+        description: "멀리서 헬리콥터 소리가 들린다. 마지막 기회일지도 모른다.",
+        choices: [
+            ["해변으로 달려가 함께 신호를 보낸다", 9, 9, 10],
+            ["한 명은 신호를 보내고 한 명은 주변을 살핀다", 6, 6, 7],
+            ["현재 장소에서 기다린다", -9, -9, -10]
+        ]
+    },
+    {
+        title: "마지막 구조 기회",
+        description: "헬리콥터가 섬 위를 지나간다. 한 사람의 탈출 기회를 포기하면 다른 한 사람이 먼저 구조될 수도 있다.",
+        choices: [
+            ["모든 힘을 다해 둘이 함께 구조 신호를 보낸다", 8, 8, 10],
+            ["내 탈출 기회를 포기하고 상대를 먼저 보낸다", -14, 11, 8, "self"],
+            ["조용히 구조를 기다린다", -10, -10, -12]
+        ]
+    }
+];
+
+
+/* =========================================
+   게임 상태
+========================================= */
+
+let game = {
+
+    day: 0,
+
+    nameA: "생존자 A",
+    nameB: "생존자 B",
+
+    photoA: "",
+    photoB: "",
+
+    itemA: "칼",
+    itemB: "칼",
+
+    scoreA: 50,
+    scoreB: 50,
+    teamScore: 50,
+
+    selectedA: null,
+    selectedB: null,
+
+    history: []
+
+};
+
+
+/* =========================================
+   사진 업로드
+========================================= */
+
+document
+    .getElementById("fileA")
+    .addEventListener("change", function(event) {
+
+        readPhoto(event, "A");
+
+    });
+
+
+document
+    .getElementById("fileB")
+    .addEventListener("change", function(event) {
+
+        readPhoto(event, "B");
+
+    });
+
+
+function readPhoto(event, person) {
+
+    const file = event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+
+        alert("이미지 파일만 선택할 수 있습니다.");
+
+        return;
+    }
+
+
+    const reader = new FileReader();
+
+
+    reader.onload = function(e) {
+
+        const src = e.target.result;
+
+
+        if (person === "A") {
+
+            game.photoA = src;
+
+            document.getElementById("photoA").src = src;
+            document.getElementById("photoA").style.display = "block";
+            document.getElementById("placeholderA").style.display = "none";
+
+        }
+
+
+        if (person === "B") {
+
+            game.photoB = src;
+
+            document.getElementById("photoB").src = src;
+            document.getElementById("photoB").style.display = "block";
+            document.getElementById("placeholderB").style.display = "none";
+
+        }
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* =========================================
+   이름
+========================================= */
+
+document
+    .getElementById("nameA")
+    .addEventListener("input", function() {
+
+        document.getElementById("itemPersonA").textContent =
+            this.value.trim() || "생존자 A";
+
+    });
+
+
+document
+    .getElementById("nameB")
+    .addEventListener("input", function() {
+
+        document.getElementById("itemPersonB").textContent =
+            this.value.trim() || "생존자 B";
+
+    });
+
+
+/* =========================================
+   게임 시작
+========================================= */
+
+document
+    .getElementById("startButton")
+    .addEventListener("click", function(event) {
+        event.preventDefault();
+        startGame();
+    }, { passive: false });
+
+
+function startGame() {
+
+    game.nameA =
+        document.getElementById("nameA").value.trim() ||
+        "생존자 A";
+
+
+    game.nameB =
+        document.getElementById("nameB").value.trim() ||
+        "생존자 B";
+
+
+    const checkedA = document.querySelector('input[name="itemA"]:checked');
+    const checkedB = document.querySelector('input[name="itemB"]:checked');
+
+    game.itemA = checkedA ? checkedA.value : "칼";
+
+
+    game.itemB = checkedB ? checkedB.value : "칼";
+
+
+    document.getElementById("choiceNameA").textContent =
+        game.nameA;
+
+
+    document.getElementById("choiceNameB").textContent =
+        game.nameB;
+
+
+    if (game.photoA) {
+
+        document.getElementById("smallPhotoA").src =
+            game.photoA;
+
+    }
+
+
+    if (game.photoB) {
+
+        document.getElementById("smallPhotoB").src =
+            game.photoB;
+
+    }
+
+
+    document
+        .getElementById("setup")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("game")
+        .classList.remove("hidden");
+
+
+    showEvent();
+
+}
+
+
+/* =========================================
+   사건 표시
+========================================= */
+
+function showEvent() {
+
+    const event = EVENTS[game.day];
+
+
+    game.selectedA = null;
+    game.selectedB = null;
+
+
+    document.getElementById("gameDay").textContent =
+        String(game.day + 1).padStart(2, "0") +
+        " / 10";
+
+
+    document.getElementById("progressBar").style.width =
+        ((game.day + 1) / 10 * 100) + "%";
+
+
+    document.getElementById("eventNumber").textContent =
+        "EVENT " +
+        String(game.day + 1).padStart(2, "0");
+
+
+    document.getElementById("eventTitle").textContent =
+        event.title;
+
+
+    document.getElementById("eventDescription").textContent =
+        event.description;
+
+
+    updateScores();
+
+
+    createChoices("A", event.choices);
+    createChoices("B", event.choices);
+
+
+    document.getElementById("nextButton").disabled = true;
+
+}
+
+
+/* =========================================
+   선택지 생성
+========================================= */
+
+function createChoices(person, choices) {
+
+    const container =
+        document.getElementById("choices" + person);
+
+
+    container.innerHTML = "";
+
+
+    choices.forEach(function(choice, index) {
+
+        const button =
+            document.createElement("button");
+
+
+        button.className = "choice";
+
+        button.textContent = choice[0];
+
+
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            choose(person, index, button);
+        }, { passive: false });
+
+        button.addEventListener("touchend", function(event) {
+            event.preventDefault();
+            choose(person, index, button);
+        }, { passive: false });
+
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+/* =========================================
+   선택
+========================================= */
+
+function choose(person, index, button) {
+
+    const container =
+        document.getElementById("choices" + person);
+
+
+    container
+        .querySelectorAll(".choice")
+        .forEach(function(element) {
+
+            element.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+
+    if (person === "A") {
+
+        game.selectedA = index;
+
+    } else {
+
+        game.selectedB = index;
+
+    }
+
+
+    if (
+        game.selectedA !== null &&
+        game.selectedB !== null
+    ) {
+
+        document.getElementById("nextButton").disabled = false;
+
+    }
+
+}
+
+
+/* =========================================
+   사건 처리
+========================================= */
+
+document
+    .getElementById("nextButton")
+    .addEventListener("click", function(event) {
+        event.preventDefault();
+        if (!this.disabled) resolveEvent();
+    }, { passive: false });
+
+document
+    .getElementById("nextButton")
+    .addEventListener("touchend", function(event) {
+        event.preventDefault();
+        if (!this.disabled) resolveEvent();
+    }, { passive: false });
+
+
+function resolveEvent() {
+    if (
+        game.selectedA === null ||
+        game.selectedB === null
+    ) {
+        return;
+    }
+
+    const event = EVENTS[game.day];
+    const choiceA = event.choices[game.selectedA];
+    const choiceB = event.choices[game.selectedB];
+
+    // 기본 점수 적용
+    game.scoreA += choiceA[1];
+    game.scoreB += choiceB[2];
+    game.teamScore += Math.round((choiceA[3] + choiceB[3]) / 2);
+
+    // 같은 선택을 하면 협력 보너스
+    if (game.selectedA === game.selectedB) {
+        game.scoreA += 2;
+        game.scoreB += 2;
+        game.teamScore += 3;
+    }
+
+    // 마지막 사건의 '상대를 먼저 보내기' 선택
+    // 선택한 사람이 자신의 탈출 기회를 포기하고 상대에게 추가 기회를 준다.
+    if (choiceA[4] === "self") {
+        game.scoreA -= 12;
+        game.scoreB += 8;
+        game.teamScore += 4;
+    }
+
+    if (choiceB[4] === "self") {
+        game.scoreB -= 12;
+        game.scoreA += 8;
+        game.teamScore += 4;
+    }
+
+    applyItem("A", game.itemA, game.day);
+    applyItem("B", game.itemB, game.day);
+
+    game.scoreA = clamp(game.scoreA);
+    game.scoreB = clamp(game.scoreB);
+    game.teamScore = clamp(game.teamScore);
+
+    game.history.push({
+        day: game.day + 1,
+        title: event.title,
+        choiceA: choiceA[0],
+        choiceB: choiceB[0]
+    });
+
+    if (game.day === 9) {
+        showResult();
+        return;
+    }
+
+    game.day++;
+    showEvent();
+}
+
+/* =========================================
+   준비물 효과
+========================================= */
+
+function applyItem(person, item, day) {
+
+    let bonus = 0;
+
+
+    if (
+        item === "칼" &&
+        [1, 3, 4].includes(day)
+    ) {
+        bonus = 2;
+    }
+
+
+    if (
+        item === "라이터" &&
+        [0, 6, 7].includes(day)
+    ) {
+        bonus = 3;
+    }
+
+
+    if (
+        item === "밧줄" &&
+        [2, 4, 7].includes(day)
+    ) {
+        bonus = 2;
+    }
+
+
+    if (
+        item === "물통" &&
+        day === 5
+    ) {
+        bonus = 4;
+    }
+
+
+    if (person === "A") {
+
+        game.scoreA += bonus;
+
+    } else {
+
+        game.scoreB += bonus;
+
+    }
+
+}
+
+
+/* =========================================
+   점수
+========================================= */
+
+function clamp(value) {
+
+    return Math.max(
+        0,
+        Math.min(100, value)
+    );
+
+}
+
+
+function updateScores() {
+
+    document.getElementById("scoreA").textContent =
+        game.scoreA;
+
+
+    document.getElementById("scoreB").textContent =
+        game.scoreB;
+
+
+    document.getElementById("teamScore").textContent =
+        game.teamScore;
+
+}
+
+
+/* =========================================
+   최종 결과 판정
+========================================= */
+
+function getResult() {
+
+    const A =
+        game.scoreA >= 72 &&
+        game.teamScore >= 60;
+
+
+    const B =
+        game.scoreB >= 72 &&
+        game.teamScore >= 60;
+
+
+    if (A && B) {
+
+        return {
+
+            A: true,
+            B: true,
+
+            title: "둘 다 탈출 성공",
+
+            description:
+                game.nameA +
+                "과 " +
+                game.nameB +
+                "은(는) 힘을 합쳐 무인도를 탈출했습니다."
+
+        };
+
+    }
+
+
+    if (A && !B) {
+
+        return {
+
+            A: true,
+            B: false,
+
+            title:
+                game.nameA +
+                "만 탈출 성공",
+
+            description:
+                game.nameA +
+                "은(는) 탈출에 성공했지만 " +
+                game.nameB +
+                "은(는) 탈출하지 못했습니다."
+
+        };
+
+    }
+
+
+    if (!A && B) {
+
+        return {
+
+            A: false,
+            B: true,
+
+            title:
+                game.nameB +
+                "만 탈출 성공",
+
+            description:
+                game.nameB +
+                "은(는) 탈출에 성공했지만 " +
+                game.nameA +
+                "은(는) 탈출하지 못했습니다."
+
+        };
+
+    }
+
+
+    return {
+
+        A: false,
+        B: false,
+
+        title: "둘 다 탈출하지 못했다",
+
+        description:
+            "두 사람 모두 마지막 구조 기회를 놓치고 말았습니다."
+
+    };
+
+}
+
+
+/* =========================================
+   결과 화면
+========================================= */
+
+function showResult() {
+
+    const result = getResult();
+
+
+    document
+        .getElementById("game")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("resultSection")
+        .classList.remove("hidden");
+
+
+    document.getElementById("resultNameA").textContent =
+        game.nameA;
+
+
+    document.getElementById("resultNameB").textContent =
+        game.nameB;
+
+
+    if (game.photoA) {
+
+        document.getElementById("resultPhotoA").src =
+            game.photoA;
+
+    }
+
+
+    if (game.photoB) {
+
+        document.getElementById("resultPhotoB").src =
+            game.photoB;
+
+    }
+
+
+    const statusA =
+        document.getElementById("resultStatusA");
+
+
+    const statusB =
+        document.getElementById("resultStatusB");
+
+
+    statusA.textContent =
+        result.A
+            ? "탈출 성공"
+            : "탈출 실패";
+
+
+    statusB.textContent =
+        result.B
+            ? "탈출 성공"
+            : "탈출 실패";
+
+
+    statusA.className =
+        "result-status " +
+        (result.A ? "success" : "fail");
+
+
+    statusB.className =
+        "result-status " +
+        (result.B ? "success" : "fail");
+
+
+    document.getElementById("finalTitle").textContent =
+        result.title;
+
+
+    document.getElementById("finalDescription").textContent =
+        result.description;
+
+
+    renderHistory();
+
+}
+
+
+/* =========================================
+   선택 기록
+========================================= */
+
+function renderHistory() {
+
+    const container =
+        document.getElementById("history");
+
+
+    container.innerHTML = "";
+
+
+    game.history.forEach(function(record) {
+
+        const item =
+            document.createElement("div");
+
+        item.className = "history-item";
+
+
+        const day =
+            document.createElement("div");
+
+        day.className = "history-day";
+
+        day.textContent =
+            "DAY " +
+            String(record.day).padStart(2, "0");
+
+
+        const title =
+            document.createElement("div");
+
+        title.className = "history-title";
+
+        title.textContent =
+            record.title;
+
+
+        const choices =
+            document.createElement("div");
+
+        choices.className = "history-choices";
+
+
+        const choiceA =
+            document.createElement("div");
+
+        choiceA.className =
+            "history-choice";
+
+
+        const strongA =
+            document.createElement("strong");
+
+        strongA.textContent =
+            game.nameA;
+
+
+        choiceA.appendChild(strongA);
+
+        choiceA.appendChild(
+            document.createTextNode(
+                record.choiceA
+            )
+        );
+
+
+        const choiceB =
+            document.createElement("div");
+
+        choiceB.className =
+            "history-choice";
+
+
+        const strongB =
+            document.createElement("strong");
+
+        strongB.textContent =
+            game.nameB;
+
+
+        choiceB.appendChild(strongB);
+
+        choiceB.appendChild(
+            document.createTextNode(
+                record.choiceB
+            )
+        );
+
+
+        choices.appendChild(choiceA);
+        choices.appendChild(choiceB);
+
+
+        item.appendChild(day);
+        item.appendChild(title);
+        item.appendChild(choices);
+
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================================
+   결과 이미지 저장
+   1600 x 1000 가로형
+========================================= */
+
+document
+    .getElementById("saveButton")
+    .addEventListener(
+        "click",
+        function(event) {
+            event.preventDefault();
+            saveResult();
+        }
+    );
+
+
+async function saveResult() {
+
+    const button =
+        document.getElementById("saveButton");
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "이미지 생성 중";
+
+
+    try {
+
+        const canvas =
+            await makeCanvas();
+
+
+        const link =
+            document.createElement("a");
+
+
+        link.download =
+            "무인도-생존-결과.png";
+
+
+        link.href =
+            canvas.toDataURL("image/png");
+
+
+        link.click();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "결과 이미지를 저장하지 못했습니다."
+        );
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "결과 이미지 저장";
+
+}
+
+
+/* =========================================
+   가로형 결과 이미지
+========================================= */
+
+async function makeCanvas() {
+
+    const width = 1600;
+    const height = 1000;
+
+
+    const canvas =
+        document.createElement("canvas");
+
+
+    canvas.width = width;
+    canvas.height = height;
+
+
+    const ctx =
+        canvas.getContext("2d");
+
+
+    /* 배경 */
+
+    ctx.fillStyle = "#f3f1ec";
+
+    ctx.fillRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    /* =====================================
+       상단
+    ===================================== */
+
+    ctx.fillStyle = "#fff";
+
+    ctx.fillRect(
+        40,
+        40,
+        width - 80,
+        230
+    );
+
+
+    ctx.strokeStyle = "#dedbd4";
+
+    ctx.strokeRect(
+        40,
+        40,
+        width - 80,
+        230
+    );
+
+
+    ctx.textAlign = "center";
+
+
+    ctx.fillStyle = "#77736d";
+
+    ctx.font =
+        '14px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        "SURVIVAL RESULT",
+        width / 2,
+        80
+    );
+
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '32px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        "둘이 무인도에 떨어진다면",
+        width / 2,
+        130
+    );
+
+
+    const result =
+        getResult();
+
+
+    ctx.font =
+        '21px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        result.title,
+        width / 2,
+        175
+    );
+
+
+    /* =====================================
+       사람 사진
+    ===================================== */
+
+    await drawPerson(
+        ctx,
+        game.photoA,
+        game.nameA,
+        result.A,
+        330,
+        210
+    );
+
+
+    await drawPerson(
+        ctx,
+        game.photoB,
+        game.nameB,
+        result.B,
+        1130,
+        210
+    );
+
+
+    /* =====================================
+       선택 기록
+    ===================================== */
+
+    const historyTop = 310;
+
+
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '17px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        "선택 기록",
+        40,
+        historyTop
+    );
+
+
+    /* 가운데 선 */
+
+    ctx.strokeStyle = "#dedbd4";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        width / 2,
+        historyTop + 25
+    );
+
+    ctx.lineTo(
+        width / 2,
+        870
+    );
+
+    ctx.stroke();
+
+
+    /* 1 ~ 5 */
+
+    for (let i = 0; i < 5; i++) {
+
+        const record =
+            game.history[i];
+
+
+        if (!record) continue;
+
+
+        drawHistoryCard(
+            ctx,
+            record,
+            40,
+            historyTop + 30 + i * 100,
+            740
+        );
+
+    }
+
+
+    /* 6 ~ 10 */
+
+    for (let i = 0; i < 5; i++) {
+
+        const record =
+            game.history[i + 5];
+
+
+        if (!record) continue;
+
+
+        drawHistoryCard(
+            ctx,
+            record,
+            820,
+            historyTop + 30 + i * 100,
+            740
+        );
+
+    }
+
+
+    /* =====================================
+       하단 점수
+    ===================================== */
+
+    const scoreY = 905;
+
+
+    ctx.fillStyle = "#fff";
+
+    ctx.fillRect(
+        40,
+        scoreY,
+        width - 80,
+        55
+    );
+
+
+    ctx.strokeStyle = "#dedbd4";
+
+    ctx.strokeRect(
+        40,
+        scoreY,
+        width - 80,
+        55
+    );
+
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '13px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        game.nameA +
+        "  " +
+        game.scoreA +
+        "점",
+        400,
+        scoreY + 24
+    );
+
+
+    ctx.fillText(
+        "공동 생존 점수  " +
+        game.teamScore +
+        "점",
+        800,
+        scoreY + 24
+    );
+
+
+    ctx.fillText(
+        game.nameB +
+        "  " +
+        game.scoreB +
+        "점",
+        1200,
+        scoreY + 24
+    );
+
+
+    ctx.fillStyle = "#77736d";
+
+    ctx.font =
+        '9px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        result.description,
+        width / 2,
+        scoreY + 44
+    );
+
+
+    return canvas;
+
+}
+
+
+/* =========================================
+   결과 이미지의 사람
+========================================= */
+
+async function drawPerson(
+    ctx,
+    src,
+    name,
+    success,
+    x,
+    y
+) {
+
+    const size = 120;
+
+
+    ctx.fillStyle = "#fff";
+
+    ctx.fillRect(
+        x,
+        y,
+        size,
+        165
+    );
+
+
+    ctx.strokeStyle = "#dedbd4";
+
+    ctx.strokeRect(
+        x,
+        y,
+        size,
+        165
+    );
+
+
+    if (src) {
+
+        const image =
+            await loadImage(src);
+
+
+        ctx.drawImage(
+            image,
+            x,
+            y,
+            size,
+            size
+        );
+
+    }
+
+    else {
+
+        ctx.fillStyle = "#efede8";
+
+        ctx.fillRect(
+            x,
+            y,
+            size,
+            size
+        );
+
+    }
+
+
+    ctx.textAlign = "center";
+
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '11px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        name,
+        x + size / 2,
+        y + 140
+    );
+
+
+    ctx.fillStyle =
+        success
+            ? "#176534"
+            : "#9f1239";
+
+
+    ctx.font =
+        '10px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        success
+            ? "탈출 성공"
+            : "탈출 실패",
+        x + size / 2,
+        y + 157
+    );
+
+}
+
+
+/* =========================================
+   결과 이미지의 사건 카드
+========================================= */
+
+function drawHistoryCard(
+    ctx,
+    record,
+    x,
+    y,
+    width
+) {
+
+    if (!record) {
+        return;
+    }
+
+
+    ctx.fillStyle = "#fff";
+
+    ctx.fillRect(
+        x,
+        y,
+        width,
+        82
+    );
+
+
+    ctx.strokeStyle = "#dedbd4";
+
+    ctx.strokeRect(
+        x,
+        y,
+        width,
+        82
+    );
+
+
+    /* DAY */
+
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#77736d";
+
+    ctx.font =
+        '9px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        "DAY " +
+        String(record.day).padStart(2, "0"),
+        x + 15,
+        y + 18
+    );
+
+
+    /* 사건 제목 */
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '11px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        record.title,
+        x + 75,
+        y + 18
+    );
+
+
+    /* A */
+
+    ctx.fillStyle = "#77736d";
+
+    ctx.font =
+        '9px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        game.nameA,
+        x + 15,
+        y + 43
+    );
+
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '10px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        record.choiceA,
+        x + 75,
+        y + 43
+    );
+
+
+    /* B */
+
+    ctx.fillStyle = "#77736d";
+
+    ctx.font =
+        '9px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        game.nameB,
+        x + 15,
+        y + 65
+    );
+
+
+    ctx.fillStyle = "#171717";
+
+    ctx.font =
+        '10px "A2Z", sans-serif';
+
+
+    ctx.fillText(
+        record.choiceB,
+        x + 75,
+        y + 65
+    );
+
+}
+
+
+/* =========================================
+   이미지 불러오기
+========================================= */
+
+function loadImage(src) {
+
+    return new Promise(
+        function(resolve, reject) {
+
+            const image =
+                new Image();
+
+
+            image.onload =
+                function() {
+
+                    resolve(image);
+
+                };
+
+
+            image.onerror =
+                function() {
+
+                    reject(
+                        new Error(
+                            "이미지를 불러올 수 없습니다."
+                        )
+                    );
+
+                };
+
+
+            image.src = src;
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   다시 시작
+========================================= */
+
+document
+    .getElementById("restartButton")
+    .addEventListener(
+        "click",
+        function(event) {
+            event.preventDefault();
+            location.reload();
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
